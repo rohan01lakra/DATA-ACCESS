@@ -3,3 +3,9 @@
   - Bundle: https://github.com/rohan01lakra/AGP-NMS/releases/download/v1.1/AGP-NMS.tar
   - Checksum: https://github.com/rohan01lakra/AGP-NMS/releases/download/v1.1/AGP-NMS.tar.sha256
   - Repository page (README and guides): https://github.com/rohan01lakra/AGP-NMS
+
+
+
+ cd /root && curl -fLO https://github.com/rohan01lakra/AGP-NMS/releases/download/v1.1/AGP-NMS.tar && curl -fLO https://github.com/rohan01lakra/AGP-NMS/releases/download/v1.1/AGP-NMS.tar.sha256 &&
+  sha256sum -c AGP-NMS.tar.sha256 && tar xf AGP-NMS.tar && cd AGP-NMS && { command -v docker >/dev/null || { if grep -q 'VERSION_ID="22.04"' /etc/os-release; then apt install -y
+  ./offline-packages/ubuntu-22.04/*.deb; else curl -fsSL https://get.docker.com | sh; fi; } ; } && systemctl enable --now docker && ./install.sh
