@@ -9,3 +9,11 @@
  cd /root && curl -fLO https://github.com/rohan01lakra/AGP-NMS/releases/download/v1.1/AGP-NMS.tar && curl -fLO https://github.com/rohan01lakra/AGP-NMS/releases/download/v1.1/AGP-NMS.tar.sha256 &&
   sha256sum -c AGP-NMS.tar.sha256 && tar xf AGP-NMS.tar && cd AGP-NMS && { command -v docker >/dev/null || { if grep -q 'VERSION_ID="22.04"' /etc/os-release; then apt install -y
   ./offline-packages/ubuntu-22.04/*.deb; else curl -fsSL https://get.docker.com | sh; fi; } ; } && systemctl enable --now docker && ./install.sh
+
+
+
+
+You don't need to download the checksum file. It contains one line, so you can create it yourself. Run this in the folder where AGP-NMS.tar is:
+  echo "ea06284ae1ad3a976eecb0517db1eb6aeab24fa902b0d46941de51111170449b  AGP-NMS.tar" > AGP-NMS.tar.sha256
+  sha256sum -c AGP-NMS.tar.sha256          # must print: AGP-NMS.tar: OK
+  There are two spaces between the long code and AGP-NMS.tar. Copy the line exactly as shown.
