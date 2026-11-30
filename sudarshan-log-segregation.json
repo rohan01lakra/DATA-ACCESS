@@ -17,3 +17,7 @@ You don't need to download the checksum file. It contains one line, so you can c
   echo "ea06284ae1ad3a976eecb0517db1eb6aeab24fa902b0d46941de51111170449b  AGP-NMS.tar" > AGP-NMS.tar.sha256
   sha256sum -c AGP-NMS.tar.sha256          # must print: AGP-NMS.tar: OK
   There are two spaces between the long code and AGP-NMS.tar. Copy the line exactly as shown.
+
+ cd /opt/nms-agp
+  docker compose exec -u librenms librenms \
+      sudarshan-license generate --weekly 0 --monthly 0 --yearly 1 --lifetime 0
